@@ -1,0 +1,235 @@
+/* 飞书文档转 PDF - 默认排版样式（保完整性优先） */
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+/* ========== 全局基础 ========== */
+body {
+  font-family: "Hiragino Sans GB", "Heiti SC", "Songti SC", -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.6;
+  color: #1f2329;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* ========== 标题防孤儿 ========== */
+h1, h2, h3, h4, h5, h6 {
+  break-after: avoid;
+  page-break-after: avoid;
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+h1 { font-size: 20pt; margin-top: 0; }
+h2 { font-size: 16pt; border-bottom: 1px solid #e5e6eb; padding-bottom: 4px; }
+h3 { font-size: 13pt; }
+h4 { font-size: 11pt; }
+
+.feishu-document-title {
+  font-size: 22pt;
+  margin: 0 0 1.2em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* ========== 表格跨页控制 ========== */
+table.feishu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 10pt;
+  break-inside: auto; /* 允许表格跨页，但配合 thead/tbody 规则 */
+}
+
+table.feishu-table thead {
+  display: table-header-group; /* 每页重复表头 */
+}
+
+table.feishu-table tbody tr {
+  break-inside: avoid; /* 单行不被截断 */
+  page-break-inside: avoid;
+}
+
+table.feishu-table th,
+table.feishu-table td {
+  border: 1px solid #dee0e3;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.feishu-table th {
+  background-color: #f5f6f7;
+  font-weight: 600;
+}
+
+/* 短表格整体不跨页 */
+table.feishu-table.short-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ========== 飞书扩展布局 ========== */
+.feishu-grid {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 12px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.feishu-column {
+  min-width: 0;
+  flex: var(--column-ratio, 1) 1 0;
+}
+
+.feishu-callout {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d9e2ff;
+  border-radius: 6px;
+  background: #f5f8ff;
+  color: #1f2329;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.feishu-callout-emoji {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 13pt;
+}
+
+.feishu-heading-visual-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.feishu-content-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* 由内容高度和页面剩余空间动态决定的分页点 */
+.feishu-auto-page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* ========== 图片跨页控制 ========== */
+figure.feishu-image,
+div.feishu-image-container {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 12px 0;
+  text-align: center;
+}
+
+figure.feishu-image img,
+div.feishu-image-container img {
+  max-width: 100%;
+  height: auto;
+  max-height: 240mm; /* A4 可用高度约 257mm，留余量 */
+  object-fit: contain;
+}
+
+figcaption {
+  font-size: 9pt;
+  color: #646a73;
+  margin-top: 4px;
+}
+
+/* ========== 代码块 ========== */
+pre.feishu-code {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background: #f5f6f7;
+  border-radius: 4px;
+  padding: 12px;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 9pt;
+  line-height: 1.5;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.9em;
+  background: #f0f1f3;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ========== 引用块 ========== */
+blockquote.feishu-quote {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border-left: 3px solid #3370ff;
+  margin: 12px 0;
+  padding: 8px 16px;
+  background: #f7f8fa;
+  color: #3d4150;
+}
+
+/* ========== 列表 ========== */
+ul, ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 4px;
+}
+
+/* ========== 分割线 ========== */
+hr {
+  border: none;
+  border-top: 1px solid #e5e6eb;
+  margin: 16px 0;
+  break-after: avoid;
+}
+
+/* ========== 段落 ========== */
+p {
+  margin: 6px 0;
+  orphans: 3;
+  widows: 3;
+}
+
+/* ========== 链接 ========== */
+a {
+  color: #3370ff;
+  text-decoration: none;
+}
+
+/* ========== 打印专属覆盖 ========== */
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 确保背景色在打印时保留 */
+  table.feishu-table th,
+  pre.feishu-code,
+  blockquote.feishu-quote,
+  code {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

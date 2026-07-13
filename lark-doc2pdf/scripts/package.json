@@ -1,0 +1,16 @@
+{
+  "name": "lark-doc2pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "飞书云文档转 PDF（排版优化版）",
+  "scripts": {
+    "convert": "node doc2pdf.mjs",
+    "test": "node --test",
+    "check": "node --check doc2pdf.mjs && node --check feishu-markup.mjs && node --check pdf-assets.mjs && node --check layout-engine.mjs && node --check markdown-renderer.mjs && node --check image-policy.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0",
+    "marked": "^15.0.0"
+  }
+}

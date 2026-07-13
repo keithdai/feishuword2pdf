@@ -1,0 +1,11 @@
+.DS_Store
+
+lark-doc2pdf/scripts/node_modules/
+lark-doc2pdf/.doc2pdf-tmp/
+
+test-output*.html
+test-output*.pdf
+
+tmp/
+
+output/
